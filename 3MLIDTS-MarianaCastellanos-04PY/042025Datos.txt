@@ -1,0 +1,12 @@
+Nombres: mari
+Apellidos: cast
+Edad: 18anos
+Estatura: 163
+Telefonos: 9619337142
+
+Nombres: mari
+Apellidos: cast
+Edad: 18anos
+Estatura: 1.63
+Telefonos: 9619337142
+
