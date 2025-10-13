@@ -12,6 +12,7 @@ def limpiar_campos():
 def borrar_fun():
     limpiar_campos()
 
+
 def guardar_valores():
 
     nombres= txtNombre.get()
@@ -28,6 +29,11 @@ def guardar_valores():
     elif var_genero.get()==2:
         genero= "Mujer"
 
+    # validar que los campos tengan el formato correcto
+    if(es_entero_valido(edad)) and es_decimal_valido(estatura) and es_entero_valido_de_10_digitos(telefono) and es_texto_valido(nombres) and es_texto_valido(apellidos):
+        ## Generar la cadena de caracteres
+        datos = "Nombre: "+ nombres +"\n"+"Apellidos: "+ apellidos +"\n"+"Edad: "+ edad +" anos\n"+"Estatura: "+ estatura +"\n"+"Telefono: "+ telefono +"\n"+"Genero: " +genero
+    
     #Cadena de caracteres
     datos = "Nombres: "+ nombres +"\n"+"Apellidos: "+ apellidos +"\n"+"Edad: "+ edad +"anos\n"+"Estatura: "+ estatura +"\n"+"Telefonos: "+ telefono 
 
@@ -41,6 +47,26 @@ def guardar_valores():
     txtEstatura.delete(0,tk.END)
     txtTelefono.delete(0,tk.END)
     var_genero.set(0)
+
+def es_entero_valido(valor):
+    try:
+        int(valor)
+        return True
+    except ValueError:
+        return False
+
+def es_decimal_valido(valor):
+    try:
+        float(valor)
+        return True
+    except ValueError:
+        return False
+
+def es_entero_valido_de_10_digitos(valor):
+    return valor.isdigit() and len(valor) == 10
+
+def es_texto_valido(valor):
+    return bool(re.match("^[a-zA-Z\s]+$"), valor)
 
 ventana = tk.Tk()   
 ventana.geometry("520x500")
